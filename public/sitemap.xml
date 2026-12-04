@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  
+  <!-- Homepage -->
+  <url>
+    <loc>https://sobhapro.com/</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sobhapro.com/og-image.png</image:loc>
+      <image:title>SobhaPro - Cross-Border Property Advisory</image:title>
+      <image:caption>Premium Sobha property advisory for investors in Sri Lanka and Dubai UAE</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- Properties Page -->
+  <url>
+    <loc>https://sobhapro.com/properties</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://sobhapro.com/og-image.png</image:loc>
+      <image:title>Sobha Properties for Sale - Dubai &amp; Sri Lanka</image:title>
+      <image:caption>Explore exclusive Sobha apartments, villas, and luxury properties in Dubai Marina, Palm Jumeirah, and Colombo</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- Services Page -->
+  <url>
+    <loc>https://sobhapro.com/services</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sobhapro.com/og-image.png</image:loc>
+      <image:title>Sobha Property Advisory Services</image:title>
+      <image:caption>Cross-border property investment advisory, acquisition guidance, and regulatory compliance services</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- About Page -->
+  <url>
+    <loc>https://sobhapro.com/about</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://sobhapro.com/og-image.png</image:loc>
+      <image:title>About SobhaPro - Cross-Border Property Experts</image:title>
+      <image:caption>Learn about our team of Sobha property specialists serving investors in Sri Lanka and UAE</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- Contact Page -->
+  <url>
+    <loc>https://sobhapro.com/contact</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://sobhapro.com/og-image.png</image:loc>
+      <image:title>Contact SobhaPro - Schedule Property Consultation</image:title>
+      <image:caption>Get in touch for Sobha property investment consultations in Dubai and Sri Lanka</image:caption>
+    </image:image>
+  </url>
+  
+  <!-- Privacy Policy -->
+  <url>
+    <loc>https://sobhapro.com/privacy-policy</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+  <!-- Terms of Service -->
+  <url>
+    <loc>https://sobhapro.com/terms-of-service</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  
+</urlset>
