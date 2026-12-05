@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Bell } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Switch } from '@/components/ui/switch';
@@ -19,11 +19,7 @@ export default function NotificationSection({ user }: NotificationSectionProps) 
     notify_newsletter_signup: false,
   });
 
-  useEffect(() => {
-    if (user) fetchPrefs();
-  }, [user]);
-
-  const fetchPrefs = async () => {
+  const fetchPrefs = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     const { data } = await supabase
@@ -40,7 +36,11 @@ export default function NotificationSection({ user }: NotificationSectionProps) 
       });
     }
     setLoading(false);
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user) fetchPrefs();
+  }, [user, fetchPrefs]);
 
   const handleToggle = async (key: keyof typeof prefs, value: boolean) => {
     if (!user) return;

@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Activity } from 'lucide-react';
 import { fetchRecentActivity } from '@/hooks/useActivityLog';
+import type { Database } from '@/integrations/supabase/types';
 import { format } from 'date-fns';
 
+type ActivityLog = Database['public']['Tables']['activity_logs']['Row'];
+
 export default function ActivitySection() {
-  const [logs, setLogs] = useState<any[]>([]);
+  const [logs, setLogs] = useState<ActivityLog[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

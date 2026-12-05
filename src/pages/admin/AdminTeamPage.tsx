@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import { Users, UserPlus, Trash2, Shield, Loader2, Mail, Lock, Eye, EyeOff } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -58,7 +58,7 @@ export default function AdminTeamPage() {
   const { user, isSuperAdmin } = useAuth();
   const { toast } = useToast();
 
-  const fetchAdmins = async () => {
+  const fetchAdmins = useCallback(async () => {
     try {
       // Fetch user_roles with admin role
       const { data: rolesData, error: rolesError } = await supabase
@@ -95,11 +95,11 @@ export default function AdminTeamPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [toast]);
 
   useEffect(() => {
     fetchAdmins();
-  }, []);
+  }, [fetchAdmins]);
 
   const handleAddAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,11 +130,14 @@ export default function AdminTeamPage() {
       setNewPassword('');
       setIsAddDialogOpen(false);
       fetchAdmins();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error creating admin:', error);
       toast({
         title: 'Failed to Create Admin',
-        description: error.message || 'An error occurred while creating the admin account.',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'An error occurred while creating the admin account.',
         variant: 'destructive',
       });
     } finally {
@@ -174,11 +177,14 @@ export default function AdminTeamPage() {
       });
 
       fetchAdmins();
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error('Error deleting admin:', error);
       toast({
         title: 'Failed to Remove Admin',
-        description: error.message || 'An error occurred while removing the admin.',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'An error occurred while removing the admin.',
         variant: 'destructive',
       });
     }

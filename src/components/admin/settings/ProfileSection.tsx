@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { User as UserIcon, Save } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -18,14 +18,7 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
-  useEffect(() => {
-    if (user) {
-      setEmail(user.email ?? '');
-      fetchProfile();
-    }
-  }, [user]);
-
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     const { data } = await supabase
@@ -35,7 +28,14 @@ export default function ProfileSection({ user }: ProfileSectionProps) {
       .maybeSingle();
     if (data) setFullName(data.full_name ?? '');
     setLoading(false);
-  };
+  }, [user]);
+
+  useEffect(() => {
+    if (user) {
+      setEmail(user.email ?? '');
+      fetchProfile();
+    }
+  }, [user, fetchProfile]);
 
   const handleSave = async () => {
     if (!user) return;
