@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   MessageSquare,
@@ -36,7 +36,7 @@ export default function AdminEnquiriesPage() {
   const { toast } = useToast();
   const { user } = useAuth();
 
-  const fetchEnquiries = async () => {
+  const fetchEnquiries = useCallback(async () => {
     try {
       const { data, error } = await supabase
         .from('enquiries')
@@ -55,11 +55,11 @@ export default function AdminEnquiriesPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [toast]);
 
   useEffect(() => {
     fetchEnquiries();
-  }, []);
+  }, [fetchEnquiries]);
 
   const deleteEnquiry = async (id: string, enquiryName: string) => {
     try {

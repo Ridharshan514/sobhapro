@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
 import {
   Plus,
@@ -52,7 +52,7 @@ export default function AdminPropertiesPage() {
   const { toast } = useToast();
   const { user } = useAuth();
 
-  const fetchProperties = async () => {
+  const fetchProperties = useCallback(async () => {
     try {
       const { data, error } = await supabase
         .from('properties')
@@ -71,11 +71,11 @@ export default function AdminPropertiesPage() {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [toast]);
 
   useEffect(() => {
     fetchProperties();
-  }, []);
+  }, [fetchProperties]);
 
   const handleDelete = async () => {
     if (!deleteId || !deletingProperty) return;
