@@ -11,17 +11,24 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "./src"),
+      "@": path.resolve(import.meta.dirname, "./src"),
     },
   },
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router-dom"],
-          "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
-          "motion-vendor": ["framer-motion", "gsap"],
-          "supabase-vendor": ["@supabase/supabase-js", "@tanstack/react-query"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("/three/") || id.includes("/@react-three/")) return "three-vendor";
+          if (id.includes("/framer-motion/") || id.includes("/gsap/")) return "motion-vendor";
+          if (id.includes("/@supabase/") || id.includes("/@tanstack/")) return "supabase-vendor";
+          if (
+            id.includes("/react/") ||
+            id.includes("/react-dom/") ||
+            id.includes("/react-router")
+          ) {
+            return "react-vendor";
+          }
         },
       },
     },
