@@ -82,7 +82,7 @@ export default function PropertyDetailPage() {
 
   const handleWhatsApp = () => {
     const message = encodeURIComponent(`Hi, I'm interested in this property: ${property?.title} - ${window.location.href}`);
-    window.open(`https://wa.me/94773938453?text=${message}`, '_blank');
+    window.open(`https://wa.me/94773938453?text=${message}`, '_blank', 'noopener,noreferrer');
   };
 
   if (isLoading) {
